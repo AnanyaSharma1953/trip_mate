@@ -1,0 +1,2664 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fraunces:ital,wght@0,600;1,600&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  :root {
+    --blue: #2563EB;
+    --cyan: #06B6D4;
+    --bg: #F8FAFC;
+    --white: #fff;
+    --ink: #0F172A;
+    --ink2: #334155;
+    --ink3: #64748B;
+    --ink4: #94A3B8;
+    --border: #E2E8F0;
+    --success: #10B981;
+    --warn: #F59E0B;
+    --danger: #EF4444;
+    --nav-h: 62px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .app {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--blue);
+    margin-right: 1rem;
+    white-space: nowrap;
+  }
+
+  .logo span {
+    color: var(--cyan);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .nl {
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--ink3);
+    transition: all .18s;
+    white-space: nowrap;
+  }
+
+  .nl:hover {
+    background: #EFF6FF;
+    color: var(--blue);
+  }
+
+  .nl.active {
+    background: #EFF6FF;
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .notif-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .notif-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--danger);
+    border: 2px solid white;
+  }
+
+  .avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .page {
+    display: none;
+    animation: fadeUp .3s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1e3a5f, #1a6985 40%, #0e7490 70%, #164e63);
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.32);
+    z-index: 1;
+  }
+
+  .hero-mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 4rem 1.5rem 5rem;
+    max-width: 640px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 42px;
+    line-height: 1.12;
+    color: white;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 em {
+    color: #67e8f9;
+    font-style: italic;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 2rem;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 32px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-hero:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+  }
+
+  .btn-hero2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    backdrop-filter: blur(4px);
+  }
+
+  .btn-hero2:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    color: white;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .section {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: #EFF6FF;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: .75rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    color: var(--ink);
+    letter-spacing: -.5px;
+    margin-bottom: .5rem;
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--ink3);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    transition: box-shadow .2s;
+  }
+
+  .step-card:hover {
+    box-shadow: 0 8px 32px rgba(37, 99, 235, .1);
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 1rem;
+  }
+
+  .step-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: .4rem;
+  }
+
+  .step-card p {
+    font-size: 13px;
+    color: var(--ink3);
+    line-height: 1.6;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .feat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all .2s;
+  }
+
+  .feat:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, .08);
+  }
+
+  .feat-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .feat-ico.blue {
+    background: #EFF6FF;
+  }
+
+  .feat-ico.cyan {
+    background: #ECFEFF;
+  }
+
+  .feat-ico.green {
+    background: #ECFDF5;
+  }
+
+  .feat h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: .3rem;
+  }
+
+  .feat p {
+    font-size: 12px;
+    color: var(--ink3);
+    line-height: 1.6;
+  }
+
+  .cta-band {
+    background: linear-gradient(135deg, var(--blue), #0891b2);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin: 0 1.5rem 3rem;
+  }
+
+  .cta-band h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    color: white;
+    margin-bottom: .75rem;
+  }
+
+  .cta-band p {
+    color: rgba(255, 255, 255, .8);
+    font-size: 14px;
+    margin-bottom: 1.75rem;
+  }
+
+  .btn-white {
+    padding: 12px 32px;
+    background: white;
+    color: var(--blue);
+    border: none;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all .2s;
+  }
+
+  .btn-white:hover {
+    background: #f0f9ff;
+    transform: translateY(-1px);
+  }
+
+  footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, .7);
+    padding: 2.5rem 1.5rem 1.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand .logo {
+    color: #60A5FA;
+    margin-bottom: .75rem;
+    display: block;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 240px;
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .9);
+    margin-bottom: .75rem;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .6);
+    margin-bottom: .4rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color .15s;
+  }
+
+  .footer-col a:hover {
+    color: white;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 10px;
+  }
+
+  .soc {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .soc:hover {
+    background: rgba(255, 255, 255, .2);
+  }
+
+  /* EXPLORE */
+  .explore-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: white;
+  }
+
+  .explore-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: .25rem;
+  }
+
+  .explore-header p {
+    font-size: 13px;
+    color: var(--ink3);
+  }
+
+  .explore-filters {
+    display: flex;
+    gap: 10px;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .15s;
+    background: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .filter-pill:hover,
+  .filter-pill.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    padding: 1.5rem;
+  }
+
+  .match-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all .25s;
+    cursor: pointer;
+  }
+
+  .match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .1);
+  }
+
+  .card-photo {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    position: relative;
+  }
+
+  .card-photo.cp1 {
+    background: linear-gradient(135deg, #fde8d8, #f5c4b3);
+  }
+
+  .card-photo.cp2 {
+    background: linear-gradient(135deg, #d8eaf5, #b5d4f4);
+  }
+
+  .card-photo.cp3 {
+    background: linear-gradient(135deg, #e8f0ea, #c2d9c8);
+  }
+
+  .card-photo.cp4 {
+    background: linear-gradient(135deg, #f0e8f5, #ddb8f0);
+  }
+
+  .verified-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border-radius: 99px;
+    padding: 3px 9px;
+    font-size: 11px;
+    color: var(--success);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .match-pct {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--blue);
+    color: white;
+    border-radius: 99px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .card-dest {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-bottom: .6rem;
+  }
+
+  .card-dest span {
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 12px;
+    margin-bottom: .75rem;
+  }
+
+  .meta-item {
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .meta-item strong {
+    color: var(--ink);
+    display: block;
+    font-size: 12px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: .75rem;
+  }
+
+  .ctag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #EFF6FF;
+    color: var(--blue);
+  }
+
+  .card-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-view {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all .15s;
+  }
+
+  .btn-view:hover {
+    background: var(--bg);
+  }
+
+  .btn-connect {
+    padding: 8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all .15s;
+  }
+
+  .btn-connect:hover {
+    background: #1d4ed8;
+  }
+
+  /* MY TRIPS */
+  .trips-page {
+    padding: 1.5rem;
+  }
+
+  .trips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .trips-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+  }
+
+  .trips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .trip-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all .2s;
+    cursor: pointer;
+  }
+
+  .trip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+  }
+
+  .trip-card-banner {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+  }
+
+  .tp1 {
+    background: linear-gradient(135deg, #bfdbfe, #93c5fd);
+  }
+
+  .tp2 {
+    background: linear-gradient(135deg, #bbf7d0, #6ee7b7);
+  }
+
+  .tp3 {
+    background: linear-gradient(135deg, #fed7aa, #fdba74);
+  }
+
+  .trip-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .ts-upcoming {
+    background: #EFF6FF;
+    color: var(--blue);
+  }
+
+  .ts-active {
+    background: #ECFDF5;
+    color: var(--success);
+  }
+
+  .trip-card-body {
+    padding: 1rem;
+  }
+
+  .trip-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .trip-card-date {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-bottom: .75rem;
+  }
+
+  .trip-card-companions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: .75rem;
+  }
+
+  .comp-avatars {
+    display: flex;
+  }
+
+  .comp-av {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .comp-av:first-child {
+    margin-left: 0;
+  }
+
+  .comp-av+.comp-av {
+    margin-left: -6px;
+  }
+
+  .comp-av.c1 {
+    background: #fde8d8;
+  }
+
+  .comp-av.c2 {
+    background: #d8eaf5;
+  }
+
+  .comp-av.c3 {
+    background: #e8f0ea;
+  }
+
+  .trip-card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ttag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--ink3);
+  }
+
+  .btn-open-trip {
+    width: 100%;
+    margin-top: .875rem;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all .15s;
+    color: var(--blue);
+  }
+
+  .btn-open-trip:hover {
+    background: #EFF6FF;
+  }
+
+  /* TRIP FORM */
+  .trip-form-page {
+    padding: 1.5rem;
+  }
+
+  .form-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .form-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin-bottom: .25rem;
+  }
+
+  .form-header p {
+    font-size: 13px;
+    color: var(--ink3);
+  }
+
+  .steps-bar {
+    display: flex;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sbar-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .sbar-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .sbar-step.done:not(:last-child)::after,
+  .sbar-step.active:not(:last-child)::after {
+    background: var(--blue);
+  }
+
+  .sbar-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink3);
+    position: relative;
+    z-index: 1;
+    transition: all .25s;
+  }
+
+  .sbar-step.done .sbar-dot {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+
+  .sbar-step.active .sbar-dot {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .sbar-lbl {
+    font-size: 11px;
+    color: var(--ink3);
+    margin-top: 4px;
+    text-align: center;
+  }
+
+  .sbar-step.active .sbar-lbl {
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  .form-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .form-step {
+    display: none;
+  }
+
+  .form-step.active {
+    display: block;
+    animation: fadeUp .25s ease;
+  }
+
+  .frow {
+    margin-bottom: 1.25rem;
+  }
+
+  .frow label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink2);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: .4rem;
+  }
+
+  .frow input,
+  .frow select,
+  .frow textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none;
+    transition: border-color .2s;
+    background: var(--bg);
+  }
+
+  .frow input:focus,
+  .frow select:focus {
+    border-color: var(--blue);
+    background: white;
+  }
+
+  .frow-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .interest-selector {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .isel {
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s;
+    background: white;
+  }
+
+  .isel:hover,
+  .isel.sel {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .form-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-back {
+    padding: 10px 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-next {
+    padding: 10px 28px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-next:hover {
+    background: #1d4ed8;
+  }
+
+  .travel-style-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .ts-opt {
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  .ts-opt:hover,
+  .ts-opt.active {
+    border-color: var(--blue);
+    background: #EFF6FF;
+  }
+
+  .ts-opt .ts-ico {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .ts-opt .ts-lbl {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink2);
+  }
+
+  .budget-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .budget-row input[type=range] {
+    flex: 1;
+    accent-color: var(--blue);
+  }
+
+  .budget-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    min-width: 80px;
+  }
+
+  /* CHAT */
+  .chat-shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: calc(100vh - var(--nav-h) - 2px);
+    max-height: 600px;
+  }
+
+  .chat-sidebar {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    background: white;
+  }
+
+  .chat-sidebar-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chat-sidebar-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .chat-search {
+    margin: .75rem 1rem;
+    position: relative;
+  }
+
+  .chat-search input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none;
+    background: var(--bg);
+  }
+
+  .chat-search::before {
+    content: '🔍';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    font-size: 14px;
+  }
+
+  .chat-list {
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .chat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+
+  .chat-item:hover,
+  .chat-item.active {
+    background: #EFF6FF;
+  }
+
+  .chat-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .chat-avatar.ca {
+    background: #fde8d8;
+  }
+
+  .chat-avatar.cb {
+    background: #d8eaf5;
+  }
+
+  .chat-avatar.cc {
+    background: #e8f0ea;
+  }
+
+  .online-dot2 {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid white;
+  }
+
+  .chat-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chat-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .chat-item-prev {
+    font-size: 12px;
+    color: var(--ink3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chat-item-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .chat-time {
+    font-size: 11px;
+    color: var(--ink4);
+  }
+
+  .unread2 {
+    background: var(--blue);
+    color: white;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+  }
+
+  .chat-main {
+    display: flex;
+    flex-direction: column;
+    background: white;
+  }
+
+  .chat-top {
+    padding: .875rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chat-top-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .chat-top-status {
+    font-size: 12px;
+    color: var(--success);
+  }
+
+  .chat-top-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+
+  .chat-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .messages2 {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #F8FAFC;
+  }
+
+  .msg2 {
+    max-width: 68%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .msg2.them {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg2.me {
+    background: var(--blue);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg2-time {
+    font-size: 10px;
+    opacity: .6;
+    margin-top: 3px;
+  }
+
+  .chat-input-bar {
+    padding: .875rem 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: white;
+  }
+
+  .chat-tools {
+    display: flex;
+    gap: 4px;
+  }
+
+  .chat-tool-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-tool-btn:hover {
+    background: var(--bg);
+  }
+
+  .msg-input2 {
+    flex: 1;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 13px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none;
+    background: var(--bg);
+  }
+
+  .msg-input2:focus {
+    border-color: var(--blue);
+    background: white;
+  }
+
+  .send-btn2 {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* ===== PROFILE — FIXED ===== */
+  .profile-page {
+    padding: 1.5rem;
+  }
+
+  /* The cover is now a thin colored strip INSIDE the card, not a separate full-width block */
+  .profile-card-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .profile-cover-strip {
+    height: 96px;
+    background: linear-gradient(120deg, #1e3a5f 0%, #0891b2 60%, #06b6d4 100%);
+  }
+
+  .profile-body2 {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .profile-top2 {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-top: -38px;
+    margin-bottom: 1rem;
+  }
+
+  .profile-pic2 {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    border: 4px solid white;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  }
+
+  .profile-meta {
+    flex: 1;
+    padding-bottom: 2px;
+  }
+
+  .profile-meta h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .profile-meta p {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-top: 1px;
+  }
+
+  .vbadge {
+    background: #ECFDF5;
+    color: var(--success);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .edit-btn {
+    padding: 8px 20px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap;
+  }
+
+  .profile-stats2 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 1rem 0;
+  }
+
+  .pstat2 {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .pstat2-n {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .pstat2-l {
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .profile-bio2 {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--bg);
+    border-radius: 10px;
+  }
+
+  .sec-title3 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--ink3);
+    margin-bottom: .6rem;
+  }
+
+  .interests-grid2 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .int-tag2 {
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: #EFF6FF;
+    color: var(--blue);
+    font-size: 13px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all .15s;
+  }
+
+  .int-tag2.active {
+    background: var(--blue);
+    color: white;
+  }
+
+  .travel-style-row2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  /* MATCHES */
+  .sec-title2 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink3);
+    margin-bottom: .75rem;
+  }
+
+  .btn-primary2 {
+    padding: 10px 24px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-primary2:hover {
+    background: #1d4ed8;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--success);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  @media(max-width:700px) {
+
+    .steps,
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .chat-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .chat-sidebar {
+      display: none;
+    }
+
+    .frow-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-stats2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+    }
+  }
+</style>
+
+<div class="app">
+  <nav>
+    <div class="logo">trip<span>mate</span></div>
+    <div class="nav-links">
+      <div class="nl active" onclick="nav('home',this)">Home</div>
+      <div class="nl" onclick="nav('explore',this)">Explore Trips</div>
+      <div class="nl" onclick="nav('mytrips',this)">My Trips</div>
+      <div class="nl" onclick="nav('matches',this)">Matches</div>
+      <div class="nl" onclick="nav('chat',this)">Messages</div>
+      <div class="nl" onclick="nav('profile',this)">Profile</div>
+    </div>
+    <div class="nav-right">
+      <div class="notif-btn">🔔<div class="notif-dot"></div>
+      </div>
+      <div class="avatar-sm" onclick="nav('profile',document.querySelectorAll('.nl')[5])">YO</div>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <svg class="hero-mountains" viewBox="0 0 1100 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,140 L0,80 L120,20 L240,70 L380,10 L520,60 L650,0 L800,50 L940,15 L1100,55 L1100,140 Z"
+          fill="rgba(255,255,255,0.05)" />
+        <path d="M0,140 L0,100 L150,50 L300,90 L480,35 L620,80 L780,30 L920,70 L1100,40 L1100,140 Z"
+          fill="rgba(255,255,255,0.07)" />
+        <path d="M0,140 L0,120 L200,80 L400,110 L600,70 L800,100 L1000,65 L1100,90 L1100,140 Z"
+          fill="rgba(255,255,255,0.09)" />
+      </svg>
+      <div class="hero-content">
+        <div class="hero-badge">✈️ 10,000+ travelers matched</div>
+        <h1>Find Travel Companions for<br><em>Your Next Trip</em></h1>
+        <p>Connect with like-minded travelers, split costs, and explore the world together.</p>
+        <div class="hero-btns">
+          <button class="btn-hero" onclick="nav('explore',document.querySelectorAll('.nl')[1])">Start Exploring
+            ↗</button>
+          <button class="btn-hero2" onclick="nav('mytrips',document.querySelectorAll('.nl')[2])">Add a Trip</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">12K+</div>
+            <div class="stat-lbl">Travelers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">340+</div>
+            <div class="stat-lbl">Destinations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-lbl">Avg rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div style="text-align:center;margin-bottom:2.5rem;">
+        <div class="section-tag">How it works</div>
+        <div class="section-title">Three steps to your next adventure</div>
+        <div class="section-sub" style="margin:0 auto;">No complex signup. Just create a profile, add your plan, and
+          start meeting travelers.</div>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Create your profile</h3>
+          <p>Add your travel interests, budget range, and travel style so we can find your perfect match.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Add your travel plan</h3>
+          <p>Tell us where you're going, when, and what kind of trip you have in mind.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Find travel partners</h3>
+          <p>Browse matched companions, chat with them, and plan your trip together.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section" style="padding-top:0;">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <div class="section-tag">Features</div>
+        <div class="section-title">Everything you need to travel together</div>
+      </div>
+      <div class="features-grid">
+        <div class="feat">
+          <div class="feat-ico blue">🧭</div>
+          <h3>Smart Matching</h3>
+          <p>Matches on destination, dates, budget, and interests.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico cyan">💬</div>
+          <h3>Real-time Chat</h3>
+          <p>Message with emoji, images, and location sharing.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico green">🗺️</div>
+          <h3>Trip Planning</h3>
+          <p>Shared itineraries with maps and budget splits.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico blue">🛡️</div>
+          <h3>Verified Profiles</h3>
+          <p>ID-verified users with community ratings.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico cyan">💸</div>
+          <h3>Cost Splitting</h3>
+          <p>Save up to 40% traveling with a companion.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico green">🚨</div>
+          <h3>Safety First</h3>
+          <p>Emergency contact, report, and block tools.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta-band">
+      <h2>Ready to find your travel companion?</h2>
+      <p>Join 12,000+ verified travelers already using TripMate.</p>
+      <button class="btn-white" onclick="nav('profile',document.querySelectorAll('.nl')[5])">Join now — it's
+        free</button>
+    </div>
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">trip<span>mate</span></div>
+          <p>Find travel companions who match your destination, budget, and vibe.</p>
+          <div class="social-links" style="margin-top:1rem;">
+            <div class="soc">𝕏</div>
+            <div class="soc">in</div>
+            <div class="soc">📷</div>
+            <div class="soc">▶</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4><a>Find Companions</a><a>Add a Trip</a><a>My Matches</a><a>Messages</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4><a>About</a><a>Blog</a><a>Careers</a><a>Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4><a>Privacy Policy</a><a>Terms of Use</a><a>Cookie Policy</a><a>Safety</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 TripMate. All rights reserved.</span><span>Made with ❤️ for solo
+          travelers</span></div>
+    </footer>
+  </div>
+
+  <!-- EXPLORE -->
+  <div class="page" id="page-explore">
+    <div class="explore-header">
+      <h2>Explore Trips</h2>
+      <p>Browse travelers looking for companions.</p>
+    </div>
+    <div class="explore-filters">
+      <div class="filter-pill active">All</div>
+      <div class="filter-pill" onclick="togglePill(this)">🏔 Adventure</div>
+      <div class="filter-pill" onclick="togglePill(this)">🏖 Beach</div>
+      <div class="filter-pill" onclick="togglePill(this)">🎒 Backpacking</div>
+      <div class="filter-pill" onclick="togglePill(this)">🍜 Food & Culture</div>
+      <div class="filter-pill" onclick="togglePill(this)">💼 Budget</div>
+      <div class="filter-pill" onclick="togglePill(this)">✨ Luxury</div>
+    </div>
+    <div class="cards-grid">
+      <div class="match-card">
+        <div class="card-photo cp1">👦<div class="match-pct">94%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Ansh M., 21</div>
+          <div class="card-dest">Going to <span>Manali, HP</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹8,000</strong>Budget</div>
+            <div class="meta-item"><strong>10–15 Jun</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🏔 Trekking</span><span class="ctag">📸 Photography</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="showToast('Request sent to Ansh!')">Connect</button></div>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="card-photo cp2">👩<div class="match-pct">89%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Sara K., 23</div>
+          <div class="card-dest">Going to <span>Goa, India</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹5,500</strong>Budget</div>
+            <div class="meta-item"><strong>5–12 Jul</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🏖 Beaches</span><span class="ctag">🍜 Food</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="showToast('Request sent to Sara!')">Connect</button></div>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="card-photo cp3">👦<div class="match-pct">82%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Rohan V., 25</div>
+          <div class="card-dest">Going to <span>Tokyo, Japan</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹45,000</strong>Budget</div>
+            <div class="meta-item"><strong>Aug 2026</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🎌 Culture</span><span class="ctag">🍱 Foodie</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="showToast('Request sent to Rohan!')">Connect</button></div>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="card-photo cp4">👩<div class="match-pct">77%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Priya S., 22</div>
+          <div class="card-dest">Going to <span>Bali, Indonesia</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹30,000</strong>Budget</div>
+            <div class="meta-item"><strong>Sep 2026</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🌴 Nature</span><span class="ctag">🎒 Backpacking</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="showToast('Request sent to Priya!')">Connect</button></div>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="card-photo cp1">👦<div class="match-pct">74%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Dev R., 24</div>
+          <div class="card-dest">Going to <span>Ladakh, India</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹15,000</strong>Budget</div>
+            <div class="meta-item"><strong>Jul 2026</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🏔 Trekking</span><span class="ctag">🛺 Road Trip</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="showToast('Request sent to Dev!')">Connect</button></div>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="card-photo cp2">👩<div class="match-pct">71%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Nisha P., 26</div>
+          <div class="card-dest">Going to <span>Barcelona, Spain</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹70,000</strong>Budget</div>
+            <div class="meta-item"><strong>Oct 2026</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🎨 Art</span><span class="ctag">🏛 History</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="showToast('Request sent to Nisha!')">Connect</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY TRIPS -->
+  <div class="page" id="page-mytrips">
+    <div class="trips-page">
+      <div class="trips-header">
+        <div>
+          <h2>My Trips</h2>
+          <p style="font-size:13px;color:var(--ink3);">Manage all your upcoming adventures.</p>
+        </div><button class="btn-primary2" onclick="nav('addtrip',null)">+ Add Trip</button>
+      </div>
+      <div class="trips-grid" id="trips-grid">
+        <div class="trip-card">
+          <div class="trip-card-banner tp1">🏔<div class="trip-status ts-upcoming">Upcoming</div>
+          </div>
+          <div class="trip-card-body">
+            <div class="trip-card-title">Manali Expedition</div>
+            <div class="trip-card-date">📅 June 10 – 15, 2026 · 6 days</div>
+            <div class="trip-card-companions">
+              <div class="comp-avatars">
+                <div class="comp-av c1">👦</div>
+                <div class="comp-av c2">👩</div>
+                <div class="comp-av c3">👦</div>
+              </div><span style="font-size:12px;color:var(--ink3);">3 companions</span>
+            </div>
+            <div class="trip-card-tags"><span class="ttag">🏔 Trekking</span><span class="ttag">₹8,000</span></div>
+            <button class="btn-open-trip" onclick="showToast('Opening trip dashboard...')">Open Trip →</button>
+          </div>
+        </div>
+        <div class="trip-card">
+          <div class="trip-card-banner tp2">🏖<div class="trip-status ts-active">Planning</div>
+          </div>
+          <div class="trip-card-body">
+            <div class="trip-card-title">Goa Beach Trip</div>
+            <div class="trip-card-date">📅 July 5 – 12, 2026 · 8 days</div>
+            <div class="trip-card-companions">
+              <div class="comp-avatars">
+                <div class="comp-av c2">👩</div>
+                <div class="comp-av c1">👦</div>
+              </div><span style="font-size:12px;color:var(--ink3);">2 companions</span>
+            </div>
+            <div class="trip-card-tags"><span class="ttag">🏖 Beaches</span><span class="ttag">₹5,500</span></div>
+            <button class="btn-open-trip" onclick="showToast('Opening trip dashboard...')">Open Trip →</button>
+          </div>
+        </div>
+        <div class="trip-card">
+          <div class="trip-card-banner tp3">🌴<div class="trip-status ts-upcoming">Upcoming</div>
+          </div>
+          <div class="trip-card-body">
+            <div class="trip-card-title">Bali Escape</div>
+            <div class="trip-card-date">📅 Sep 1 – 10, 2026 · 10 days</div>
+            <div class="trip-card-companions">
+              <div class="comp-avatars">
+                <div class="comp-av c3">👩</div>
+              </div><span style="font-size:12px;color:var(--ink3);">1 companion</span>
+            </div>
+            <div class="trip-card-tags"><span class="ttag">🌴 Nature</span><span class="ttag">₹30,000</span></div>
+            <button class="btn-open-trip" onclick="showToast('Opening trip dashboard...')">Open Trip →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TRIP -->
+  <div class="page" id="page-addtrip">
+    <div class="trip-form-page">
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Add a New Trip</h2>
+          <p>Fill in your travel details to find the best companions.</p>
+        </div>
+        <div class="steps-bar">
+          <div class="sbar-step active" id="sb0">
+            <div class="sbar-dot">1</div>
+            <div class="sbar-lbl">Destination</div>
+          </div>
+          <div class="sbar-step" id="sb1">
+            <div class="sbar-dot">2</div>
+            <div class="sbar-lbl">Dates</div>
+          </div>
+          <div class="sbar-step" id="sb2">
+            <div class="sbar-dot">3</div>
+            <div class="sbar-lbl">Budget</div>
+          </div>
+          <div class="sbar-step" id="sb3">
+            <div class="sbar-dot">4</div>
+            <div class="sbar-lbl">Interests</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-step active" id="fs0">
+            <div class="frow"><label>Destination country</label><select id="trip-country">
+                <option>India</option>
+                <option>Japan</option>
+                <option>Indonesia</option>
+                <option>Spain</option>
+                <option>Thailand</option>
+              </select></div>
+            <div class="frow"><label>City / Place</label><input id="trip-city" type="text" placeholder="e.g. Manali, Goa, Bali..." />
+            </div>
+            <div class="frow"><label>Travel style</label>
+              <div class="travel-style-row">
+                <div class="ts-opt active" onclick="selectTs(this)" data-style="Backpacker">
+                  <div class="ts-ico">🎒</div>
+                  <div class="ts-lbl">Backpacker</div>
+                </div>
+                <div class="ts-opt" onclick="selectTs(this)" data-style="Budget">
+                  <div class="ts-ico">💰</div>
+                  <div class="ts-lbl">Budget</div>
+                </div>
+                <div class="ts-opt" onclick="selectTs(this)" data-style="Luxury">
+                  <div class="ts-ico">✨</div>
+                  <div class="ts-lbl">Luxury</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-step" id="fs1">
+            <div class="frow-2">
+              <div class="frow"><label>Start date</label><input id="trip-start" type="date" /></div>
+              <div class="frow"><label>End date</label><input id="trip-end" type="date" /></div>
+            </div>
+            <div class="frow"><label>Group size</label><select id="trip-group">
+                <option>Just me (looking for 1)</option>
+                <option>2 people total</option>
+                <option>3 people total</option>
+                <option>4+ people total</option>
+              </select></div>
+          </div>
+          <div class="form-step" id="fs2">
+            <div class="frow"><label>Total budget</label>
+              <div class="budget-row" style="margin-top:.5rem;"><input type="range" min="2000" max="100000" step="1000"
+                  value="15000" id="budget-slider"
+                  oninput="document.getElementById('bval').textContent='₹'+parseInt(this.value).toLocaleString('en-IN')" />
+                <div class="budget-val" id="bval">₹15,000</div>
+              </div>
+            </div>
+            <div class="frow"><label>Accommodation</label><select id="trip-accommodation">
+                <option>Hostel / dorm</option>
+                <option>Budget guesthouse</option>
+                <option>Mid-range hotel</option>
+                <option>Luxury</option>
+              </select></div>
+          </div>
+          <div class="form-step" id="fs3">
+            <div class="frow"><label>Select interests</label>
+              <div class="interest-selector">
+                <div class="isel sel" onclick="this.classList.toggle('sel')">🏔 Trekking</div>
+                <div class="isel" onclick="this.classList.toggle('sel')">🏖 Beaches</div>
+                <div class="isel sel" onclick="this.classList.toggle('sel')">📸 Photography</div>
+                <div class="isel" onclick="this.classList.toggle('sel')">🍜 Food travel</div>
+                <div class="isel sel" onclick="this.classList.toggle('sel')">🎒 Backpacking</div>
+                <div class="isel" onclick="this.classList.toggle('sel')">🌿 Nature</div>
+                <div class="isel" onclick="this.classList.toggle('sel')">🎨 Art</div>
+                <div class="isel" onclick="this.classList.toggle('sel')">🧘 Wellness</div>
+              </div>
+            </div>
+            <div class="frow"><label>About this trip</label><textarea id="trip-about"
+                placeholder="Tell companions what you're planning..." style="background:var(--bg);"></textarea></div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" id="btn-back" onclick="formStep(-1)" style="visibility:hidden;">← Back</button>
+          <button class="btn-next" id="btn-next" onclick="formStep(1)">Next step →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCHES -->
+  <div class="page" id="page-matches">
+    <div class="explore-header">
+      <h2>Your Matches</h2>
+      <p>People matched to your travel plans.</p>
+    </div>
+    <div class="cards-grid" id="matches-grid">
+      <div class="match-card">
+        <div class="card-photo cp3">👦<div class="match-pct">96%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Arjun T., 22</div>
+          <div class="card-dest">Going to <span>Manali, HP</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹9,000</strong>Budget</div>
+            <div class="meta-item"><strong>Jun 10–15</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🏔 Trekking</span><span class="ctag">📸 Photography</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="nav('chat',document.querySelectorAll('.nl')[4]);showToast('Chat opened!')">Message</button></div>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="card-photo cp4">👩<div class="match-pct">91%</div>
+          <div class="verified-badge">✓ Verified</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Meera J., 23</div>
+          <div class="card-dest">Going to <span>Manali, HP</span></div>
+          <div class="card-meta">
+            <div class="meta-item"><strong>₹7,500</strong>Budget</div>
+            <div class="meta-item"><strong>Jun 10–16</strong>Dates</div>
+          </div>
+          <div class="card-tags"><span class="ctag">🏔 Trekking</span><span class="ctag">🍜 Food</span></div>
+          <div class="card-btns"><button class="btn-view">View Profile</button><button class="btn-connect"
+              onclick="nav('chat',document.querySelectorAll('.nl')[4]);showToast('Chat opened!')">Message</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="page" id="page-chat">
+    <div class="chat-shell">
+      <div class="chat-sidebar">
+        <div class="chat-sidebar-header">
+          <h3>Messages</h3><span style="font-size:12px;color:var(--blue);cursor:pointer;">+ New</span>
+        </div>
+        <div class="chat-search"><input placeholder="Search..." /></div>
+        <div class="chat-list">
+          <div class="chat-item active" onclick="selectChat(this,'ca','Arjun T.','Manali trip · Jun 10')">
+            <div class="chat-avatar ca">👦<div class="online-dot2"></div>
+            </div>
+            <div class="chat-item-info">
+              <div class="chat-item-name">Arjun T.</div>
+              <div class="chat-item-prev">When are you planning to leave?</div>
+            </div>
+            <div class="chat-item-meta">
+              <div class="chat-time">10:42</div>
+              <div class="unread2">2</div>
+            </div>
+          </div>
+          <div class="chat-item" onclick="selectChat(this,'cb','Sara K.','Goa trip · Jul 5')">
+            <div class="chat-avatar cb">👩</div>
+            <div class="chat-item-info">
+              <div class="chat-item-name">Sara K.</div>
+              <div class="chat-item-prev">I was thinking we could share a cab...</div>
+            </div>
+            <div class="chat-item-meta">
+              <div class="chat-time">9:15</div>
+            </div>
+          </div>
+          <div class="chat-item" onclick="selectChat(this,'cc','Rohan V.','Tokyo trip · Aug')">
+            <div class="chat-avatar cc">👦<div class="online-dot2"></div>
+            </div>
+            <div class="chat-item-info">
+              <div class="chat-item-name">Rohan V.</div>
+              <div class="chat-item-prev">Are you a light packer? 😄</div>
+            </div>
+            <div class="chat-item-meta">
+              <div class="chat-time">Yesterday</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-main">
+        <div class="chat-top">
+          <div class="chat-avatar ca" style="width:38px;height:38px;" id="chat-av">👦</div>
+          <div>
+            <div class="chat-top-name" id="chat-nm">Arjun T.</div>
+            <div class="chat-top-status" id="chat-st">● Online · Manali trip</div>
+          </div>
+          <div class="chat-top-actions">
+            <div class="chat-action-btn">👤</div>
+            <div class="chat-action-btn">🗺️</div>
+            <div class="chat-action-btn">⋯</div>
+          </div>
+        </div>
+        <div class="messages2" id="msgs2">
+          <div class="msg2 them">Hey! Saw we matched for the Manali trip 🏔<div class="msg2-time">10:38 AM</div>
+          </div>
+          <div class="msg2 me">Yes! Really excited. Have you been before?<div class="msg2-time">10:40 AM</div>
+          </div>
+          <div class="msg2 them">First time! Planning to trek Hampta Pass. You in?<div class="msg2-time">10:41 AM</div>
+          </div>
+          <div class="msg2 me">100%! I've heard it's incredible.<div class="msg2-time">10:41 AM</div>
+          </div>
+          <div class="msg2 them">When are you leaving? We could share a cab from Delhi 🚗<div class="msg2-time">10:42 AM
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <div class="chat-tools">
+            <div class="chat-tool-btn">😊</div>
+            <div class="chat-tool-btn">📷</div>
+            <div class="chat-tool-btn">📍</div>
+          </div><input class="msg-input2" placeholder="Type a message..." id="msg2-input"
+            onkeydown="if(event.key==='Enter')sendMsg2()" /><button class="send-btn2" onclick="sendMsg2()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE — FIXED ===== -->
+  <div class="page" id="page-profile">
+    <div class="profile-page">
+      <div class="profile-card-wrap">
+        <!-- thin cover strip inside the card -->
+        <div class="profile-cover-strip"></div>
+        <div class="profile-body2">
+          <div class="profile-top2">
+            <div class="profile-pic2">🧑</div>
+            <div class="profile-meta">
+              <h2 id="profile-name">Your Name, 22 <span class="vbadge">✓ Verified</span></h2>
+              <p id="profile-meta">📍 Dehradun, Uttarakhand &nbsp;·&nbsp; Member since 2025</p>
+            </div>
+            <button class="edit-btn" style="margin-left:auto;align-self:flex-end;">Edit Profile</button>
+          </div>
+
+          <div class="profile-stats2">
+            <div class="pstat2">
+              <div class="pstat2-n">3</div>
+              <div class="pstat2-l">Trips</div>
+            </div>
+            <div class="pstat2">
+              <div class="pstat2-n">7</div>
+              <div class="pstat2-l">Companions</div>
+            </div>
+            <div class="pstat2">
+              <div class="pstat2-n">4.9★</div>
+              <div class="pstat2-l">Rating</div>
+            </div>
+            <div class="pstat2">
+              <div class="pstat2-n">12</div>
+              <div class="pstat2-l">Connections</div>
+            </div>
+          </div>
+
+          <div class="sec-title3">About me</div>
+          <div class="profile-bio2" id="profile-bio">Solo traveler from Uttarakhand who loves mountains, street food, and spontaneous
+            adventures. Looking for like-minded companions to explore India and beyond. Budget-conscious but never
+            compromise on experiences!</div>
+
+          <div class="sec-title3">Travel interests</div>
+          <div class="interests-grid2">
+            <div class="int-tag2 active" onclick="this.classList.toggle('active')">🏔 Trekking</div>
+            <div class="int-tag2" onclick="this.classList.toggle('active')">📸 Photography</div>
+            <div class="int-tag2 active" onclick="this.classList.toggle('active')">🍜 Food travel</div>
+            <div class="int-tag2" onclick="this.classList.toggle('active')">🌿 Nature</div>
+            <div class="int-tag2 active" onclick="this.classList.toggle('active')">🎒 Backpacking</div>
+            <div class="int-tag2" onclick="this.classList.toggle('active')">🏛 History</div>
+            <div class="int-tag2" onclick="this.classList.toggle('active')">🧘 Wellness</div>
+            <div class="int-tag2 active" onclick="this.classList.toggle('active')">🌃 Nightlife</div>
+          </div>
+
+          <div class="sec-title3">Travel style</div>
+          <div class="travel-style-row2">
+            <div class="ts-opt active" onclick="selectTs(this)">
+              <div class="ts-ico">🎒</div>
+              <div class="ts-lbl">Backpacker</div>
+            </div>
+            <div class="ts-opt" onclick="selectTs(this)">
+              <div class="ts-ico">💰</div>
+              <div class="ts-lbl">Budget</div>
+            </div>
+            <div class="ts-opt" onclick="selectTs(this)">
+              <div class="ts-ico">✨</div>
+              <div class="ts-lbl">Luxury</div>
+            </div>
+          </div>
+
+          <div class="sec-title3" style="margin-top:1.25rem;">Budget range</div>
+          <div class="budget-row" style="margin-bottom:1.5rem;">
+            <span style="font-size:13px;color:var(--ink3);">Per trip:</span>
+            <input id="profile-budget" type="range" min="2000" max="100000" step="1000" value="12000"
+              oninput="this.nextElementSibling.textContent='₹'+parseInt(this.value).toLocaleString('en-IN')"
+              style="flex:1;accent-color:var(--blue);" />
+            <div class="budget-val">₹12,000</div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="edit-btn" onclick="saveProfile()">Save changes</button>
+            <button
+              style="padding:8px 20px;border:1px solid var(--danger);color:var(--danger);background:white;border-radius:10px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">🚨
+              Safety settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let curStep = 0;
+  let currentChatId = 'c1';
+  let bootstrapData = { trips: [], matches: [], profile: null, chats: [] };
+
+  function nav(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nl').forEach(l => l.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  function togglePill(el) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✓ ' + msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function selectTs(el) {
+    el.closest('.travel-style-row,.travel-style-row2').querySelectorAll('.ts-opt').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function formatInr(value) {
+    return '₹' + Number(value || 0).toLocaleString('en-IN');
+  }
+
+  function attachTripHandlers() {
+    document.querySelectorAll('.btn-open-trip').forEach((btn) => {
+      btn.onclick = () => showToast('Opening trip dashboard...');
+    });
+  }
+
+  function renderTrips(trips) {
+    const container = document.getElementById('trips-grid');
+    if (!container || !Array.isArray(trips)) return;
+
+    const cardClass = ['tp1', 'tp2', 'tp3'];
+    container.innerHTML = trips.map((trip, idx) => {
+      const banner = cardClass[idx % cardClass.length];
+      const statusClass = trip.status === 'Planning' ? 'ts-active' : 'ts-upcoming';
+      return `
+        <div class="trip-card">
+          <div class="trip-card-banner ${banner}">${trip.emoji || '✈️'}<div class="trip-status ${statusClass}">${trip.status}</div></div>
+          <div class="trip-card-body">
+            <div class="trip-card-title">${trip.title}</div>
+            <div class="trip-card-date">📅 ${trip.dateLabel} · ${trip.days} days</div>
+            <div class="trip-card-companions">
+              <div class="comp-avatars">
+                <div class="comp-av c1">👦</div>
+                <div class="comp-av c2">👩</div>
+              </div>
+              <span style="font-size:12px;color:var(--ink3);">${trip.companions || 1} companions</span>
+            </div>
+            <div class="trip-card-tags">
+              ${(trip.tags || []).slice(0, 2).map((tag) => `<span class="ttag">${tag}</span>`).join('')}
+              <span class="ttag">${formatInr(trip.budget)}</span>
+            </div>
+            <button class="btn-open-trip">Open Trip →</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    attachTripHandlers();
+  }
+
+  function renderMatches(matches) {
+    const container = document.getElementById('matches-grid');
+    if (!container || !Array.isArray(matches)) return;
+
+    const photoClass = ['cp1', 'cp2', 'cp3', 'cp4'];
+    container.innerHTML = matches.map((match, idx) => {
+      const pClass = photoClass[idx % photoClass.length];
+      return `
+        <div class="match-card" data-match-id="${match.id}">
+          <div class="card-photo ${pClass}">${match.emoji || '🧑'}<div class="match-pct">${match.matchPct}%</div>
+            ${match.verified ? '<div class="verified-badge">✓ Verified</div>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-name">${match.name}, ${match.age}</div>
+            <div class="card-dest">Going to <span>${match.destination}</span></div>
+            <div class="card-meta">
+              <div class="meta-item"><strong>${formatInr(match.budget)}</strong>Budget</div>
+              <div class="meta-item"><strong>${match.dates}</strong>Dates</div>
+            </div>
+            <div class="card-tags">${(match.tags || []).slice(0, 2).map((tag) => `<span class="ctag">${tag}</span>`).join('')}</div>
+            <div class="card-btns">
+              <button class="btn-view">View Profile</button>
+              <button class="btn-connect" onclick="requestConnection('${match.id}','${match.name.replace(/'/g, "\\'")}')">Connect</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function applyProfile(profile) {
+    if (!profile) return;
+    const nameEl = document.getElementById('profile-name');
+    const metaEl = document.getElementById('profile-meta');
+    const bioEl = document.getElementById('profile-bio');
+    const budgetEl = document.getElementById('profile-budget');
+    const budgetValEl = budgetEl ? budgetEl.nextElementSibling : null;
+
+    if (nameEl) {
+      nameEl.innerHTML = `${profile.name}, ${profile.age} <span class="vbadge">✓ Verified</span>`;
+    }
+    if (metaEl) {
+      metaEl.innerHTML = `📍 ${profile.location} &nbsp;·&nbsp; Member since ${profile.memberSince}`;
+    }
+    if (bioEl) {
+      bioEl.textContent = profile.bio;
+    }
+    if (budgetEl && budgetValEl) {
+      budgetEl.value = profile.budget;
+      budgetValEl.textContent = formatInr(profile.budget);
+    }
+  }
+
+  async function requestConnection(matchId, name) {
+    try {
+      const res = await fetch('/api/connections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ matchId })
+      });
+      if (!res.ok) throw new Error('Connection request failed');
+      showToast(`Request sent to ${name}!`);
+    } catch (error) {
+      showToast('Could not send request right now.');
+    }
+  }
+
+  function formStep(dir) {
+    document.getElementById('fs' + curStep).classList.remove('active');
+    document.getElementById('sb' + curStep).classList.remove('active');
+    if (dir > 0) document.getElementById('sb' + curStep).classList.add('done');
+    curStep = Math.max(0, Math.min(3, curStep + dir));
+    document.getElementById('fs' + curStep).classList.add('active');
+    document.getElementById('sb' + curStep).classList.add('active');
+    document.getElementById('btn-back').style.visibility = curStep === 0 ? 'hidden' : 'visible';
+    const nb = document.getElementById('btn-next');
+    if (curStep === 3) {
+      nb.textContent = 'Submit Trip ✓';
+      nb.onclick = submitTrip;
+    } else {
+      nb.textContent = 'Next step →';
+      nb.onclick = () => formStep(1);
+    }
+  }
+
+  async function submitTrip() {
+    const destination = document.getElementById('trip-city').value.trim();
+    const startDate = document.getElementById('trip-start').value;
+    const endDate = document.getElementById('trip-end').value;
+    const budget = Number(document.getElementById('budget-slider').value || 0);
+    const interests = Array.from(document.querySelectorAll('#fs3 .isel.sel')).map((el) => el.textContent.trim());
+    const styleSelected = document.querySelector('.travel-style-row .ts-opt.active');
+
+    if (!destination || !startDate || !endDate) {
+      showToast('Please fill destination and dates first.');
+      return;
+    }
+
+    const payload = {
+      destination,
+      startDate,
+      endDate,
+      days: 1,
+      budget,
+      title: `${destination} Trip`,
+      interests,
+      travelStyle: styleSelected ? styleSelected.dataset.style : 'Backpacker',
+      about: document.getElementById('trip-about').value.trim(),
+      accommodation: document.getElementById('trip-accommodation').value,
+      group: document.getElementById('trip-group').value,
+      country: document.getElementById('trip-country').value,
+      emoji: '✈️'
+    };
+
+    try {
+      const res = await fetch('/api/trips', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Trip save failed');
+      const trip = await res.json();
+      bootstrapData.trips.unshift(trip);
+      renderTrips(bootstrapData.trips);
+      showToast('Trip added! Finding matches...');
+      setTimeout(() => nav('mytrips', document.querySelectorAll('.nl')[2]), 700);
+    } catch (error) {
+      showToast('Could not add trip right now.');
+    }
+  }
+
+  function selectChat(el, avClass, name, status) {
+    document.querySelectorAll('.chat-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    const u = el.querySelector('.unread2');
+    if (u) u.remove();
+    document.getElementById('chat-av').className = 'chat-avatar ' + avClass;
+    document.getElementById('chat-nm').textContent = name;
+    document.getElementById('chat-st').textContent = '● ' + status;
+
+    const chatName = name.trim();
+    const found = bootstrapData.chats.find((chat) => chat.name === chatName);
+    if (found) {
+      currentChatId = found.id;
+    }
+  }
+
+  async function sendMsg2() {
+    const inp = document.getElementById('msg2-input');
+    const text = inp.value.trim();
+    if (!text) return;
+
+    const msgs = document.getElementById('msgs2');
+    const d = document.createElement('div');
+    d.className = 'msg2 me';
+    const now = new Date();
+    const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    d.innerHTML = text + '<div class="msg2-time">' + time + '</div>';
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    inp.value = '';
+
+    try {
+      await fetch(`/api/chats/${currentChatId}/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+    } catch (error) {
+      showToast('Message saved locally only.');
+    }
+  }
+
+  async function saveProfile() {
+    const payload = {
+      bio: (document.getElementById('profile-bio').textContent || '').trim(),
+      budget: Number(document.getElementById('profile-budget').value || 0),
+      interests: Array.from(document.querySelectorAll('.interests-grid2 .int-tag2.active')).map((el) => el.textContent.trim())
+    };
+
+    try {
+      const res = await fetch('/api/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Profile save failed');
+      const profile = await res.json();
+      bootstrapData.profile = profile;
+      applyProfile(profile);
+      showToast('Profile saved!');
+    } catch (error) {
+      showToast('Could not save profile right now.');
+    }
+  }
+
+  async function loadBootstrap() {
+    try {
+      const res = await fetch('/api/bootstrap');
+      if (!res.ok) return;
+      const data = await res.json();
+      bootstrapData = data;
+      renderTrips(data.trips || []);
+      renderMatches(data.matches || []);
+      applyProfile(data.profile || null);
+    } catch (error) {
+      showToast('Running in UI-only mode.');
+    }
+  }
+
+  loadBootstrap();
+</script>

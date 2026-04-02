@@ -1,0 +1,78 @@
+{
+  "profile": {
+    "id": "u1",
+    "name": "Your Name",
+    "age": 22,
+    "location": "Dehradun, Uttarakhand",
+    "memberSince": "2025",
+    "bio": "Solo traveler from Uttarakhand who loves mountains, street food, and spontaneous adventures.",
+    "interests": ["🏔 Trekking", "🍜 Food travel", "🎒 Backpacking", "🌃 Nightlife"],
+    "travelStyle": "Backpacker",
+    "budget": 12000
+  },
+  "trips": [
+    {
+      "id": "t1",
+      "title": "Manali Expedition",
+      "destination": "Manali, HP",
+      "dateLabel": "June 10 – 15, 2026",
+      "days": 6,
+      "budget": 8000,
+      "status": "Upcoming",
+      "emoji": "🏔",
+      "companions": 3,
+      "tags": ["🏔 Trekking"]
+    },
+    {
+      "id": "t2",
+      "title": "Goa Beach Trip",
+      "destination": "Goa, India",
+      "dateLabel": "July 5 – 12, 2026",
+      "days": 8,
+      "budget": 5500,
+      "status": "Planning",
+      "emoji": "🏖",
+      "companions": 2,
+      "tags": ["🏖 Beaches"]
+    }
+  ],
+  "matches": [
+    {
+      "id": "m1",
+      "name": "Arjun T.",
+      "age": 22,
+      "destination": "Manali, HP",
+      "budget": 9000,
+      "dates": "Jun 10–15",
+      "matchPct": 96,
+      "verified": true,
+      "emoji": "👦",
+      "tags": ["🏔 Trekking", "📸 Photography"]
+    },
+    {
+      "id": "m2",
+      "name": "Meera J.",
+      "age": 23,
+      "destination": "Manali, HP",
+      "budget": 7500,
+      "dates": "Jun 10–16",
+      "matchPct": 91,
+      "verified": true,
+      "emoji": "👩",
+      "tags": ["🏔 Trekking", "🍜 Food"]
+    }
+  ],
+  "connections": [],
+  "chats": [
+    {
+      "id": "c1",
+      "name": "Arjun T.",
+      "status": "Online · Manali trip",
+      "emoji": "👦",
+      "messages": [
+        { "from": "them", "text": "Hey! Saw we matched for the Manali trip 🏔", "time": "10:38" },
+        { "from": "me", "text": "Yes! Really excited. Have you been before?", "time": "10:40" }
+      ]
+    }
+  ]
+}
