@@ -1693,6 +1693,133 @@
     opacity: 1;
   }
 
+  .logout-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ink2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .auth-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 1200;
+    padding: 1rem;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.4rem;
+    box-shadow: 0 16px 50px rgba(15, 23, 42, 0.24);
+  }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .auth-tab {
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink3);
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .auth-tab.active {
+    background: white;
+    color: var(--blue);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .auth-pane {
+    display: none;
+  }
+
+  .auth-pane.active {
+    display: block;
+  }
+
+  .auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .auth-sub {
+    color: var(--ink3);
+    font-size: 13px;
+    margin-bottom: 1rem;
+  }
+
+  .auth-field {
+    margin-bottom: 0.7rem;
+  }
+
+  .auth-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink3);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .auth-field input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none;
+  }
+
+  .auth-field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .auth-btn {
+    width: 100%;
+    margin-top: 0.45rem;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px;
+    background: var(--blue);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .auth-help {
+    margin-top: 0.75rem;
+    font-size: 12px;
+    color: var(--ink3);
+    text-align: center;
+  }
+
   @media(max-width:700px) {
 
     .steps,
@@ -1741,10 +1868,53 @@
       <div class="notif-btn">🔔<div class="notif-dot"></div>
       </div>
       <div class="avatar-sm" onclick="nav('profile',document.querySelectorAll('.nl')[5])">YO</div>
+      <button class="logout-btn" id="logout-btn" onclick="logout()">Logout</button>
     </div>
   </nav>
 
   <div class="toast" id="toast"></div>
+
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign up</button>
+      </div>
+
+      <div class="auth-pane active" id="pane-login">
+        <div class="auth-title">Welcome back</div>
+        <div class="auth-sub">Log in to access your real account.</div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Your password" />
+        </div>
+        <button class="auth-btn" onclick="handleLogin()">Log in</button>
+        <div class="auth-help">Use your real account or create a new one.</div>
+      </div>
+
+      <div class="auth-pane" id="pane-signup">
+        <div class="auth-title">Create account</div>
+        <div class="auth-sub">Sign up with your email and secure password.</div>
+        <div class="auth-field">
+          <label>Full name</label>
+          <input type="text" id="signup-name" placeholder="Your name" />
+        </div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="At least 6 characters" />
+        </div>
+        <button class="auth-btn" onclick="handleSignup()">Create account</button>
+      </div>
+    </div>
+  </div>
 
   <!-- HOME -->
   <div class="page active" id="page-home">
@@ -2381,6 +2551,14 @@
   let curStep = 0;
   let currentChatId = 'c1';
   let bootstrapData = { trips: [], matches: [], profile: null, chats: [] };
+  let authToken = localStorage.getItem('tripmate_token') || '';
+  let authUser = null;
+
+  try {
+    authUser = JSON.parse(localStorage.getItem('tripmate_user') || 'null');
+  } catch (error) {
+    authUser = null;
+  }
 
   function nav(id, el) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -2410,15 +2588,187 @@
     return '₹' + Number(value || 0).toLocaleString('en-IN');
   }
 
+  function switchAuthTab(tab) {
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('pane-login').classList.toggle('active', tab === 'login');
+    document.getElementById('pane-signup').classList.toggle('active', tab === 'signup');
+  }
+
+  function setAuth(token, user) {
+    authToken = token;
+    authUser = user;
+    localStorage.setItem('tripmate_token', token);
+    localStorage.setItem('tripmate_user', JSON.stringify(user));
+    updateHeaderIdentity();
+  }
+
+  function clearAuth() {
+    authToken = '';
+    authUser = null;
+    localStorage.removeItem('tripmate_token');
+    localStorage.removeItem('tripmate_user');
+    updateHeaderIdentity();
+  }
+
+  function updateHeaderIdentity() {
+    const avatarEl = document.querySelector('.avatar-sm');
+    const logoutBtn = document.getElementById('logout-btn');
+    if (!avatarEl || !logoutBtn) return;
+
+    if (authUser?.name) {
+      const initials = authUser.name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join('');
+      avatarEl.textContent = initials || 'TM';
+      logoutBtn.style.display = 'inline-flex';
+    } else {
+      avatarEl.textContent = 'TM';
+      logoutBtn.style.display = 'none';
+    }
+  }
+
+  function showAuthOverlay(show) {
+    const overlay = document.getElementById('auth-overlay');
+    if (!overlay) return;
+    overlay.style.display = show ? 'flex' : 'none';
+  }
+
+  async function authedFetch(url, options = {}) {
+    const headers = { ...(options.headers || {}) };
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+
+    const res = await fetch(url, { ...options, headers });
+    if (res.status === 401) {
+      clearAuth();
+      showAuthOverlay(true);
+      throw new Error('Unauthorized');
+    }
+    return res;
+  }
+
+  async function handleSignup() {
+    const name = document.getElementById('signup-name').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-password').value;
+
+    if (!name || !email || !password) {
+      showToast('Please fill all signup fields.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Could not sign up right now.');
+        return;
+      }
+
+      setAuth(data.token, data.user);
+      showAuthOverlay(false);
+      await loadBootstrap();
+      showToast('Account created successfully!');
+    } catch (error) {
+      showToast('Could not sign up right now.');
+    }
+  }
+
+  async function handleLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    if (!email || !password) {
+      showToast('Please enter email and password.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Invalid credentials.');
+        return;
+      }
+
+      setAuth(data.token, data.user);
+      showAuthOverlay(false);
+      await loadBootstrap();
+      showToast('Logged in successfully!');
+    } catch (error) {
+      showToast('Could not log in right now.');
+    }
+  }
+
+  function logout() {
+    clearAuth();
+    showAuthOverlay(true);
+    showToast('Logged out');
+  }
+
+  async function initAuth() {
+    updateHeaderIdentity();
+    if (!authToken) {
+      showAuthOverlay(true);
+      return;
+    }
+
+    try {
+      const res = await authedFetch('/api/auth/me');
+      if (!res.ok) {
+        clearAuth();
+        showAuthOverlay(true);
+        return;
+      }
+      const data = await res.json();
+      authUser = data.user;
+      localStorage.setItem('tripmate_user', JSON.stringify(authUser));
+      updateHeaderIdentity();
+      showAuthOverlay(false);
+      await loadBootstrap();
+    } catch (error) {
+      clearAuth();
+      showAuthOverlay(true);
+    }
+  }
+
   function attachTripHandlers() {
     document.querySelectorAll('.btn-open-trip').forEach((btn) => {
       btn.onclick = () => showToast('Opening trip dashboard...');
     });
   }
 
+  function renderEmptyState(container, title, text) {
+    if (!container) return;
+    container.innerHTML = `
+      <div style="grid-column:1/-1;background:white;border:1px dashed var(--border);border-radius:16px;padding:1.5rem;text-align:center;color:var(--ink3);">
+        <div style="font-weight:600;color:var(--ink);margin-bottom:.35rem;">${title}</div>
+        <div style="font-size:13px;">${text}</div>
+      </div>
+    `;
+  }
+
   function renderTrips(trips) {
     const container = document.getElementById('trips-grid');
     if (!container || !Array.isArray(trips)) return;
+
+    if (trips.length === 0) {
+      renderEmptyState(container, 'No trips yet', 'Add your first trip to start matching with real travelers.');
+      return;
+    }
 
     const cardClass = ['tp1', 'tp2', 'tp3'];
     container.innerHTML = trips.map((trip, idx) => {
@@ -2454,6 +2804,11 @@
     const container = document.getElementById('matches-grid');
     if (!container || !Array.isArray(matches)) return;
 
+    if (matches.length === 0) {
+      renderEmptyState(container, 'No matches yet', 'Once you add real trip details, matching suggestions will appear here.');
+      return;
+    }
+
     const photoClass = ['cp1', 'cp2', 'cp3', 'cp4'];
     container.innerHTML = matches.map((match, idx) => {
       const pClass = photoClass[idx % photoClass.length];
@@ -2480,8 +2835,72 @@
     }).join('');
   }
 
+  function renderChats(chats) {
+    const container = document.querySelector('.chat-list');
+    if (!container || !Array.isArray(chats)) return;
+
+    if (chats.length === 0) {
+      container.innerHTML = `
+        <div style="padding:1rem;color:var(--ink3);font-size:13px;line-height:1.6;">
+          No conversations yet. When someone messages you, it will show here.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = chats.map((chat, idx) => {
+      const active = idx === 0 ? ' active' : '';
+      const avatarClass = chat.avatarClass || ['ca', 'cb', 'cc'][idx % 3];
+      const lastMessage = chat.messages?.[chat.messages.length - 1]?.text || 'No messages yet';
+      const time = chat.messages?.[chat.messages.length - 1]?.time || '';
+      return `
+        <div class="chat-item${active}" onclick="selectChat(this,'${avatarClass}','${chat.name.replace(/'/g, "\\'")}','${chat.status.replace(/'/g, "\\'")}')">
+          <div class="chat-avatar ${avatarClass}">${chat.emoji || '🧑'}${chat.online ? '<div class="online-dot2"></div>' : ''}</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">${chat.name}</div>
+            <div class="chat-item-prev">${lastMessage}</div>
+          </div>
+          <div class="chat-item-meta">
+            <div class="chat-time">${time}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const firstChat = chats[0];
+    if (firstChat) {
+      currentChatId = firstChat.id;
+      selectChat(container.firstElementChild, firstChat.avatarClass || 'ca', firstChat.name, firstChat.status);
+      renderChatMessages(firstChat);
+    }
+  }
+
+  function renderChatMessages(chat) {
+    const msgs = document.getElementById('msgs2');
+    if (!msgs || !chat) return;
+
+    const messages = Array.isArray(chat.messages) ? chat.messages : [];
+    if (messages.length === 0) {
+      msgs.innerHTML = '<div style="color:var(--ink3);font-size:13px;">No messages yet.</div>';
+      return;
+    }
+
+    msgs.innerHTML = messages.map((message) => `
+      <div class="msg2 ${message.from === 'me' ? 'me' : 'them'}">${message.text}<div class="msg2-time">${message.time}</div></div>
+    `).join('');
+  }
+
   function applyProfile(profile) {
-    if (!profile) return;
+    const safeProfile = profile || {
+      name: authUser?.name || 'Your Name',
+      age: 22,
+      location: '',
+      memberSince: new Date().getFullYear(),
+      bio: '',
+      interests: [],
+      travelStyle: 'Backpacker',
+      budget: 0
+    };
     const nameEl = document.getElementById('profile-name');
     const metaEl = document.getElementById('profile-meta');
     const bioEl = document.getElementById('profile-bio');
@@ -2489,23 +2908,23 @@
     const budgetValEl = budgetEl ? budgetEl.nextElementSibling : null;
 
     if (nameEl) {
-      nameEl.innerHTML = `${profile.name}, ${profile.age} <span class="vbadge">✓ Verified</span>`;
+      nameEl.innerHTML = `${safeProfile.name || authUser?.name || 'Your Name'}, ${safeProfile.age || 22} <span class="vbadge">✓ Verified</span>`;
     }
     if (metaEl) {
-      metaEl.innerHTML = `📍 ${profile.location} &nbsp;·&nbsp; Member since ${profile.memberSince}`;
+      metaEl.innerHTML = `📍 ${safeProfile.location || 'Add your location'} &nbsp;·&nbsp; Member since ${safeProfile.memberSince || new Date().getFullYear()}`;
     }
     if (bioEl) {
-      bioEl.textContent = profile.bio;
+      bioEl.textContent = safeProfile.bio || 'Add your bio to show travelers who you are.';
     }
     if (budgetEl && budgetValEl) {
-      budgetEl.value = profile.budget;
-      budgetValEl.textContent = formatInr(profile.budget);
+      budgetEl.value = safeProfile.budget || 0;
+      budgetValEl.textContent = formatInr(safeProfile.budget || 0);
     }
   }
 
   async function requestConnection(matchId, name) {
     try {
-      const res = await fetch('/api/connections', {
+      const res = await authedFetch('/api/connections', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ matchId })
@@ -2565,7 +2984,7 @@
     };
 
     try {
-      const res = await fetch('/api/trips', {
+      const res = await authedFetch('/api/trips', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -2594,6 +3013,7 @@
     const found = bootstrapData.chats.find((chat) => chat.name === chatName);
     if (found) {
       currentChatId = found.id;
+      renderChatMessages(found);
     }
   }
 
@@ -2613,7 +3033,7 @@
     inp.value = '';
 
     try {
-      await fetch(`/api/chats/${currentChatId}/messages`, {
+      await authedFetch(`/api/chats/${currentChatId}/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text })
@@ -2631,7 +3051,7 @@
     };
 
     try {
-      const res = await fetch('/api/profile', {
+      const res = await authedFetch('/api/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -2648,17 +3068,23 @@
 
   async function loadBootstrap() {
     try {
-      const res = await fetch('/api/bootstrap');
+      const res = await authedFetch('/api/bootstrap');
       if (!res.ok) return;
       const data = await res.json();
       bootstrapData = data;
+      if (data.user) {
+        authUser = data.user;
+        localStorage.setItem('tripmate_user', JSON.stringify(authUser));
+        updateHeaderIdentity();
+      }
       renderTrips(data.trips || []);
       renderMatches(data.matches || []);
+      renderChats(data.chats || []);
       applyProfile(data.profile || null);
     } catch (error) {
-      showToast('Running in UI-only mode.');
+      showToast('Please log in to load your data.');
     }
   }
 
-  loadBootstrap();
+  initAuth();
 </script>

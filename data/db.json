@@ -6,7 +6,12 @@
     "location": "Dehradun, Uttarakhand",
     "memberSince": "2025",
     "bio": "Solo traveler from Uttarakhand who loves mountains, street food, and spontaneous adventures.",
-    "interests": ["🏔 Trekking", "🍜 Food travel", "🎒 Backpacking", "🌃 Nightlife"],
+    "interests": [
+      "🏔 Trekking",
+      "🍜 Food travel",
+      "🎒 Backpacking",
+      "🌃 Nightlife"
+    ],
     "travelStyle": "Backpacker",
     "budget": 12000
   },
@@ -21,7 +26,9 @@
       "status": "Upcoming",
       "emoji": "🏔",
       "companions": 3,
-      "tags": ["🏔 Trekking"]
+      "tags": [
+        "🏔 Trekking"
+      ]
     },
     {
       "id": "t2",
@@ -33,7 +40,9 @@
       "status": "Planning",
       "emoji": "🏖",
       "companions": 2,
-      "tags": ["🏖 Beaches"]
+      "tags": [
+        "🏖 Beaches"
+      ]
     }
   ],
   "matches": [
@@ -47,7 +56,10 @@
       "matchPct": 96,
       "verified": true,
       "emoji": "👦",
-      "tags": ["🏔 Trekking", "📸 Photography"]
+      "tags": [
+        "🏔 Trekking",
+        "📸 Photography"
+      ]
     },
     {
       "id": "m2",
@@ -59,7 +71,10 @@
       "matchPct": 91,
       "verified": true,
       "emoji": "👩",
-      "tags": ["🏔 Trekking", "🍜 Food"]
+      "tags": [
+        "🏔 Trekking",
+        "🍜 Food"
+      ]
     }
   ],
   "connections": [],
@@ -70,9 +85,88 @@
       "status": "Online · Manali trip",
       "emoji": "👦",
       "messages": [
-        { "from": "them", "text": "Hey! Saw we matched for the Manali trip 🏔", "time": "10:38" },
-        { "from": "me", "text": "Yes! Really excited. Have you been before?", "time": "10:40" }
+        {
+          "from": "them",
+          "text": "Hey! Saw we matched for the Manali trip 🏔",
+          "time": "10:38"
+        },
+        {
+          "from": "me",
+          "text": "Yes! Really excited. Have you been before?",
+          "time": "10:40"
+        }
       ]
+    }
+  ],
+  "users": [
+    {
+      "id": "u1775121028827",
+      "name": "Ananya Sharma",
+      "email": "ananyasharma1953@gmail.com",
+      "passwordHash": "$2a$10$x1agOSYlWV3XCV1HZOOgm.co.MR4oyWLiD5/LaX1e.q5xOGUQQGtG",
+      "createdAt": "2026-04-02T09:10:29.320Z",
+      "profile": {
+        "id": "u1775121028827",
+        "name": "Ananya Sharma",
+        "email": "ananyasharma1953@gmail.com",
+        "age": 22,
+        "location": "",
+        "memberSince": 2026,
+        "bio": "",
+        "interests": [],
+        "travelStyle": "Backpacker",
+        "budget": 0
+      },
+      "trips": [],
+      "chats": [],
+      "connections": [],
+      "matches": []
+    },
+    {
+      "id": "u1775121550173",
+      "name": "Ananya Sharma",
+      "email": "ananya@gmail.com",
+      "passwordHash": "$2a$10$t60IBhd9C/fdOKY0FyRLme24ohajq4zDUEcZ9fV5ZVeo25pOm9aXy",
+      "createdAt": "2026-04-02T09:19:10.424Z",
+      "profile": {
+        "id": "u1775121550173",
+        "name": "Ananya Sharma",
+        "email": "ananya@gmail.com",
+        "age": 22,
+        "location": "",
+        "memberSince": 2026,
+        "bio": "",
+        "interests": [],
+        "travelStyle": "Backpacker",
+        "budget": 0
+      },
+      "trips": [],
+      "chats": [],
+      "connections": [],
+      "matches": []
+    },
+    {
+      "id": "u1775485251252",
+      "name": "Ananya Sharma",
+      "email": "ananyasharma2004@gmail.com",
+      "passwordHash": "$2a$10$o2YTW7X/Ff9uBpLWOmtXUuiwqNoVaYxp9zzCXb/RlxZiAZ0SZTcyu",
+      "createdAt": "2026-04-06T14:20:51.549Z",
+      "profile": {
+        "id": "p1775485251553",
+        "name": "Ananya Sharma",
+        "email": "ananyasharma2004@gmail.com",
+        "age": 22,
+        "location": "",
+        "memberSince": 2026,
+        "bio": "",
+        "interests": [],
+        "travelStyle": "Backpacker",
+        "budget": 0
+      },
+      "trips": [],
+      "chats": [],
+      "connections": [],
+      "matches": []
     }
   ]
 }
